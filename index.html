@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>aeon — Zentrum für Psychosynthese · Redesign-Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Reset & Base ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--oat);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ============ Design Tokens ============ */
+:root {
+  /* Backgrounds — clean white with very subtle blue-tinted off-whites */
+  --oat: #FFFFFF;
+  --oat-deep: #F2F5FA;
+  --cream: #FFFFFF;
+  --card-bg: #FAFBFD;
+
+  /* Brand blue (from aeon logo #142864) and its derivatives */
+  --brand: #142864;
+  --brand-mid: #3E5BA8;
+  --brand-light: #E0E6F4;
+  --brand-soft: #F2F5FA;
+
+  /* Brand gold (from aeon logo #F0C83C) — sparingly for highlights */
+  --gold: #F0C83C;
+  --gold-deep: #B8911C;
+  --gold-soft: #FBEFC6;
+
+  /* Legacy tokens remapped to blue scale */
+  --sage: #3E5BA8;
+  --sage-deep: #142864;
+  --sage-soft: #E0E6F4;
+  --sand: #B8C5E5;
+  --terra: #5874C4;
+  --terra-soft: #DCE3F5;
+
+  /* Text + dark surfaces */
+  --ink: #142864;
+  --ink-soft: #4A5878;
+  --ink-mute: #8B92A8;
+  --line: #E5E8EF;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(42, 40, 35, 0.04), 0 1px 3px rgba(42, 40, 35, 0.06);
+  --shadow-md: 0 4px 12px rgba(42, 40, 35, 0.06), 0 2px 4px rgba(42, 40, 35, 0.04);
+  --shadow-lg: 0 24px 48px -12px rgba(42, 40, 35, 0.12), 0 8px 16px -8px rgba(42, 40, 35, 0.06);
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-display: 'DM Serif Display', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', sans-serif;
+  --max-w: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+/* ============ Type ============ */
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; }
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.25; font-weight: 500; }
+h4 { font-size: 1.05rem; line-height: 1.3; font-weight: 500; }
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+.lead { font-size: 1.125rem; line-height: 1.65; color: var(--ink-soft); }
+
+/* ============ Layout ============ */
+.container { max-width: var(--max-w); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+section { padding: clamp(72px, 9vw, 130px) 0; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500;
+  letter-spacing: 0.005em;
+  transition: all 0.25s cubic-bezier(.2,.7,.2,1);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--ink); color: var(--cream); }
+.btn-primary:hover { background: var(--sage-deep); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--cream); }
+.btn-ghost { color: var(--ink); padding: 10px 0; }
+.btn-ghost:hover { color: var(--sage-deep); }
+.btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+.btn-light { background: var(--cream); color: var(--ink); }
+.btn-light:hover { background: var(--white); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* ============ NAVBAR ============ */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+.nav-wrap.scrolled { border-color: var(--line); background: rgba(255, 255, 255, 0.96); }
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 86px;
+  max-width: var(--max-w); margin: 0 auto;
+  padding-left: var(--gutter); padding-right: var(--gutter);
+}
+.logo img { height: 52px; width: auto; }
+
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.92rem; font-weight: 400; color: var(--ink);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: var(--oat-deep); color: var(--sage-deep); }
+
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.nav-phone {
+  display: none;
+  font-size: 0.875rem; color: var(--ink-soft);
+}
+@media (min-width: 1180px) { .nav-phone { display: flex; align-items: center; gap: 6px; } }
+
+.hamburger { display: none; }
+@media (max-width: 1000px) {
+  .nav-links, .nav-phone { display: none; }
+  .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 8px; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--ink); display: block; }
+  .logo img { height: 44px; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 8vw, 110px);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--sage-soft) 0%, transparent 65%);
+  opacity: 0.6;
+  z-index: 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+  position: relative; z-index: 1;
+}
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px;
+  background: rgba(20, 40, 100, 0.08);
+  border-radius: 999px;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px; background: var(--sage); border-radius: 50%;
+}
+.hero h1 { margin-bottom: 24px; }
+.hero h1 .accent {
+  font-style: italic;
+  color: var(--sage-deep);
+  font-weight: 300;
+}
+.hero-sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+  max-width: 520px;
+  line-height: 1.65;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 48px; }
+.hero-meta {
+  display: flex; gap: clamp(20px, 3vw, 36px); flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.hero-meta-item .num { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 400; color: var(--ink); display: block; line-height: 1; margin-bottom: 4px; }
+.hero-meta-item .lbl { font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.02em; }
+
+/* Hero Booking Widget */
+.hero-booking {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  position: relative;
+}
+.hero-booking::before {
+  content: '';
+  position: absolute; top: -1px; left: 24px; right: 24px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--gold) 100%);
+  border-radius: 999px;
+}
+.hb-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.hb-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
+.hb-badge {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em;
+  background: var(--sage-soft); color: var(--sage-deep);
+  padding: 4px 10px; border-radius: 999px;
+}
+.hb-desc { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 24px; }
+.hb-label {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 10px;
+}
+.hb-slots {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 20px;
+}
+.hb-slot {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: all 0.2s;
+  text-align: left;
+}
+.hb-slot:hover { border-color: var(--sage); background: var(--sage-soft); transform: translateY(-1px); }
+.hb-slot .day { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--terra); margin-bottom: 4px; }
+.hb-slot .date { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--ink); }
+.hb-slot .time { font-size: 0.85rem; color: var(--ink-soft); margin-top: 2px; }
+.hb-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--ink); color: var(--cream);
+  border-radius: 10px;
+  font-size: 0.92rem; font-weight: 500;
+  transition: all 0.2s;
+  width: 100%;
+}
+.hb-link:hover { background: var(--sage-deep); }
+.hb-link::after { content: '→'; font-size: 1.1rem; }
+.hb-foot {
+  margin-top: 16px;
+  font-size: 0.78rem; color: var(--ink-soft); text-align: center;
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+.hb-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.hb-foot .dot { width: 6px; height: 6px; background: var(--sage); border-radius: 50%; }
+
+/* ============ Video / Story Section ============ */
+.story {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 7vw, 90px);
+}
+.story-head {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto clamp(40px, 5vw, 60px);
+}
+.story-head h2 { margin-bottom: 24px; }
+.story-head p {
+  color: var(--ink-soft);
+  font-size: 1.075rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.story-head p:last-child { margin-bottom: 0; }
+.video-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+}
+.video-frame video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-caption {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ============ Trust Bar ============ */
+.trust {
+  padding: 40px 0;
+  background: var(--oat-deep);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.trust-inner {
+  display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); flex-wrap: wrap; justify-content: space-between;
+}
+.trust-label {
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.trust-logos {
+  display: flex; gap: clamp(20px, 3vw, 44px); flex-wrap: wrap; align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+.trust-logos img {
+  height: 38px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  opacity: 0.7;
+  filter: grayscale(0.2);
+  transition: opacity 0.25s, filter 0.25s;
+}
+.trust-logos img:hover { opacity: 1; filter: grayscale(0); }
+
+/* ============ Pathways ============ */
+.pathways { background: var(--oat); }
+.section-head {
+  max-width: 760px; margin: 0 auto 64px; text-align: center;
+}
+.section-head .eyebrow { margin-bottom: 16px; display: inline-block; }
+.section-head h2 { margin-bottom: 18px; }
+.section-head p { color: var(--ink-soft); font-size: 1.075rem; line-height: 1.65; }
+
+.pathway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.pathway-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: all 0.3s;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.pathway-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--sage);
+}
+.pw-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--oat-deep);
+}
+.pw-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+}
+.pathway-card:hover .pw-img img { transform: scale(1.04); }
+.pw-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(42, 40, 35, 0.35) 100%);
+  pointer-events: none;
+}
+.pw-tag {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 999px;
+  z-index: 1;
+}
+.pw-body {
+  padding: 24px 28px 28px;
+  display: flex; flex-direction: column;
+  flex: 1;
+}
+.pw-body h3 { margin-bottom: 10px; }
+.pw-body p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; flex: 1; }
+.pw-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.pw-duration { font-size: 0.82rem; color: var(--ink-soft); }
+.pw-arrow {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--oat);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  color: var(--ink);
+}
+.pathway-card:hover .pw-arrow { background: var(--sage-deep); color: var(--cream); transform: translateX(2px); }
+
+/* ============ Verständnis ============ */
+.verstandnis {
+  background: var(--oat-deep);
+  text-align: center;
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-top: 1px solid var(--line);
+}
+.verstandnis blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.3;
+  max-width: 820px;
+  margin: 0 auto 28px;
+}
+.verstandnis blockquote em { color: var(--sage-deep); font-weight: 400; }
+.verstandnis .tagline {
+  display: inline-flex; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; justify-content: center;
+  font-family: var(--font-serif); font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.verstandnis .tagline span { position: relative; }
+.verstandnis .tagline span:not(:last-child)::after {
+  content: '·';
+  margin-left: clamp(14px, 2vw, 28px);
+  color: var(--sage);
+}
+
+/* ============ BOOKING SECTION ============ */
+.booking {
+  background: linear-gradient(180deg, var(--oat-deep) 0%, var(--oat) 100%);
+  position: relative;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(36px, 5vw, 64px);
+  align-items: stretch;
+}
+@media (max-width: 920px) { .booking-grid { grid-template-columns: 1fr; } }
+
+.bk-info {
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bk-info-top h2 { margin-bottom: 20px; }
+.bk-info-top h2 em { font-style: italic; color: var(--sage-deep); font-weight: 300; }
+.bk-info-top p { color: var(--ink-soft); margin-bottom: 28px; }
+.bk-features { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
+.bk-features li { display: flex; gap: 14px; align-items: flex-start; }
+.bk-check {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--gold-soft); color: var(--gold-deep);
+  display: flex; align-items: center; justify-content: center;
+}
+.bk-features strong { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.bk-features span { font-size: 0.92rem; color: var(--ink-soft); }
+.bk-host {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px;
+  background: var(--cream);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.bk-host-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sand), var(--terra));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1.2rem; color: var(--cream); font-weight: 500;
+}
+.bk-host-name { font-weight: 500; color: var(--ink); font-size: 0.95rem; }
+.bk-host-role { font-size: 0.82rem; color: var(--ink-soft); }
+
+.bk-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 40px);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+
+.bk-steps {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.bk-step {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; color: var(--ink-mute);
+  position: relative;
+  padding-right: 16px;
+}
+.bk-step:not(:last-child)::after {
+  content: '';
+  width: 20px; height: 1px; background: var(--line);
+  margin-left: 10px;
+}
+.bk-step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--oat-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 500; color: var(--ink-mute);
+  transition: all 0.3s;
+}
+.bk-step.active .bk-step-num { background: var(--ink); color: var(--cream); }
+.bk-step.active { color: var(--ink); font-weight: 500; }
+.bk-step.done .bk-step-num { background: var(--sage); color: var(--cream); }
+.bk-step.done { color: var(--ink-soft); }
+
+.bk-panel { display: none; animation: fadeIn 0.4s ease-out; }
+.bk-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.bk-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.bk-panel-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; }
+.bk-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--ink-soft); font-size: 0.9rem;
+  padding: 6px 12px; border-radius: 8px;
+  transition: background 0.2s;
+}
+.bk-back:hover { background: var(--oat-deep); }
+
+.cal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px;
+}
+.cal-month { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; }
+.cal-nav { display: flex; gap: 6px; }
+.cal-arrow {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; color: var(--ink);
+  transition: all 0.2s;
+}
+.cal-arrow:hover:not(:disabled) { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.cal-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-dow {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-mute);
+  text-align: center;
+  padding: 8px 0;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  color: var(--ink);
+  position: relative;
+  transition: all 0.2s;
+  background: transparent;
+}
+.cal-day.disabled { color: var(--ink-mute); opacity: 0.35; cursor: not-allowed; }
+.cal-day.outside { color: var(--ink-mute); opacity: 0.25; }
+.cal-day.available:hover { background: var(--sage-soft); color: var(--sage-deep); }
+.cal-day.available::after {
+  content: ''; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; background: var(--sage); border-radius: 50%;
+}
+.cal-day.selected { background: var(--ink); color: var(--cream); font-weight: 500; }
+.cal-day.selected::after { background: var(--cream); }
+.cal-day.today { font-weight: 600; }
+
+.tz-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  background: var(--oat-deep);
+  border-radius: 999px;
+  font-size: 0.82rem; color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+.time-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 24px;
+}
+.time-slot {
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.95rem; font-weight: 500; color: var(--ink);
+  transition: all 0.2s;
+  text-align: center;
+}
+.time-slot:hover { border-color: var(--sage); background: var(--sage-soft); }
+.time-slot.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+.bk-summary {
+  padding: 16px 20px;
+  background: var(--oat);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+}
+.bk-summary-icon {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--sage-soft); color: var(--sage-deep);
+  display: flex; align-items: center; justify-content: center;
+}
+.bk-summary-text { font-size: 0.9rem; color: var(--ink-soft); }
+.bk-summary-text strong { color: var(--ink); display: block; margin-bottom: 2px; font-weight: 500; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block;
+  font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit; font-size: 0.95rem; color: var(--ink);
+  transition: all 0.2s;
+}
+.form-control:focus { outline: none; border-color: var(--sage-deep); box-shadow: 0 0 0 3px var(--sage-soft); }
+textarea.form-control { resize: vertical; min-height: 90px; font-family: inherit; }
+.form-check {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.85rem; color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+.form-check input { margin-top: 3px; flex-shrink: 0; accent-color: var(--sage-deep); }
+
+.bk-confirm { text-align: center; padding: 20px 0; }
+.bk-confirm-icon {
+  width: 76px; height: 76px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sage-deep);
+}
+.bk-confirm h3 { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; margin-bottom: 12px; }
+.bk-confirm > p { color: var(--ink-soft); margin-bottom: 24px; max-width: 380px; margin-left: auto; margin-right: auto; }
+.bk-confirm-card {
+  background: var(--oat);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+.bk-confirm-row {
+  display: flex; justify-content: space-between; padding: 10px 0;
+  font-size: 0.92rem;
+}
+.bk-confirm-row + .bk-confirm-row { border-top: 1px dashed var(--line); }
+.bk-confirm-row .lbl { color: var(--ink-soft); }
+.bk-confirm-row .val { color: var(--ink); font-weight: 500; text-align: right; }
+.bk-confirm-actions {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+
+.bk-actions {
+  display: flex; gap: 12px; align-items: center; justify-content: flex-end;
+  margin-top: 8px;
+}
+.bk-actions .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.bk-actions .btn-primary:disabled:hover { transform: none; background: var(--ink); box-shadow: none; }
+
+/* ============ Testimonials ============ */
+.testimonials {
+  background: var(--ink);
+  color: var(--cream);
+}
+.testimonials .section-head h2,
+.testimonials .section-head p { color: var(--cream); }
+.testimonials .eyebrow { color: var(--sage); }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.testi-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex; flex-direction: column;
+}
+.testi-quote-mark {
+  font-family: var(--font-serif); font-size: 3rem;
+  line-height: 0.7;
+  color: var(--gold);
+  margin-bottom: 12px;
+  height: 24px;
+}
+.testi-card blockquote {
+  font-family: var(--font-serif); font-size: 1.075rem; line-height: 1.55; font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 24px;
+  flex: 1;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage), var(--sage-deep));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); color: var(--cream); font-size: 1.05rem;
+}
+.testi-name { font-weight: 500; font-size: 0.95rem; }
+.testi-role { font-size: 0.82rem; color: var(--ink-mute); opacity: 0.85; }
+
+/* ============ CTA Strip ============ */
+.cta-strip {
+  background: var(--oat-deep);
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+.cta-inner {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+}
+@media (max-width: 760px) { .cta-inner { grid-template-columns: 1fr; } }
+.cta-inner h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); margin-bottom: 12px; }
+.cta-inner h2 em { font-style: italic; color: var(--sage-deep); font-weight: 300; }
+.cta-inner p { color: var(--ink-soft); font-size: 0.98rem; }
+.newsletter-form {
+  display: flex; gap: 10px;
+  background: var(--cream);
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.newsletter-form input {
+  flex: 1;
+  border: none; background: transparent;
+  padding: 12px 18px;
+  font-family: inherit; font-size: 0.92rem; color: var(--ink);
+}
+.newsletter-form input:focus { outline: none; }
+.newsletter-form button {
+  padding: 12px 22px;
+  background: var(--ink); color: var(--cream);
+  border-radius: 999px;
+  font-size: 0.9rem; font-weight: 500;
+  transition: background 0.2s;
+}
+.newsletter-form button:hover { background: var(--sage-deep); }
+
+/* ============ Footer ============ */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 80px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.footer-brand .logo img { height: 60px; width: auto; filter: brightness(0) invert(1); margin-bottom: 22px; }
+.footer-brand p { color: rgba(255, 255, 255, 0.65); font-size: 0.92rem; max-width: 320px; line-height: 1.6; }
+.footer-col h4 {
+  font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { color: rgba(255, 255, 255, 0.75); font-size: 0.92rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  font-size: 0.82rem; color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ Mockup banner ============ */
+.mockup-banner {
+  background: var(--terra);
+  color: var(--cream);
+  text-align: center;
+  padding: 8px;
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 500;
+}
+.mockup-banner strong { font-weight: 600; }
+
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  <strong>Vorschau · Redesign-Konzept aeon.ch</strong> &nbsp;—&nbsp; Klicke "Erstgespräch buchen" um den Buchungsflow zu testen
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav-wrap" id="navbar">
+  <nav class="nav">
+    <a href="#" class="logo" aria-label="aeon Startseite">
+      <img src="https://www.aeon.ch/wp-content/uploads/2024/05/RZ_Logo_aeon_mit_Claim_RGB.png" alt="aeon — Zentrum für Psychosynthese">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" onclick="return false;">Angebote</a></li>
+      <li><a href="#" onclick="return false;">Psychosynthese</a></li>
+      <li><a href="#" onclick="return false;">Transpersonales Coaching</a></li>
+      <li><a href="#" onclick="return false;">Über uns</a></li>
+      <li><a href="#" onclick="return false;">News</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="tel:+41612623200" class="nav-phone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        061 262 32 00
+      </a>
+      <button class="btn btn-primary btn-sm" onclick="openBooking()">Erstgespräch buchen</button>
+      <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Zentrum für Psychosynthese · seit 1991</div>
+        <h1>Ganz <span class="accent">Mensch.</span></h1>
+        <p class="hero-sub">
+          Zwei Worte — ein ganzer Weg. Willkommen im aeon. Seit über 30 Jahren gestalten wir Räume für Persönlichkeitsentwicklung und professionelle Weiterbildung — fundiert, strukturiert und mit hohem Qualitätsanspruch.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openBooking()">
+            Kostenloses Erstgespräch
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <a href="#bildungswege" class="btn btn-ghost">Unsere Bildungswege →</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="num">30+</span>
+            <span class="lbl">Jahre Erfahrung</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="num">SBFI</span>
+            <span class="lbl">eidg. anerkannt</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="num" style="color: var(--gold); letter-spacing: 0.05em;">★★★★★</span>
+            <span class="lbl">Absolventenstimmen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Booking Quick Widget -->
+      <aside class="hero-booking" aria-label="Schnellbuchung Erstgespräch">
+        <div class="hb-head">
+          <div class="hb-title">Erstgespräch buchen</div>
+          <span class="hb-badge">kostenlos · 30 Min</span>
+        </div>
+        <p class="hb-desc">Persönlich oder per Video — unverbindlich. Wähle einen freien Termin:</p>
+
+        <div class="hb-label">Nächste freie Termine</div>
+        <div class="hb-slots" id="heroSlots">
+          <button class="hb-slot" data-date="2026-05-26" data-time="10:00">
+            <span class="day">Di</span>
+            <span class="date">26. Mai</span>
+            <span class="time">10:00</span>
+          </button>
+          <button class="hb-slot" data-date="2026-05-27" data-time="14:00">
+            <span class="day">Mi</span>
+            <span class="date">27. Mai</span>
+            <span class="time">14:00</span>
+          </button>
+          <button class="hb-slot" data-date="2026-05-28" data-time="09:30">
+            <span class="day">Do</span>
+            <span class="date">28. Mai</span>
+            <span class="time">09:30</span>
+          </button>
+          <button class="hb-slot" data-date="2026-06-02" data-time="15:30">
+            <span class="day">Di</span>
+            <span class="date">2. Juni</span>
+            <span class="time">15:30</span>
+          </button>
+        </div>
+
+        <button class="hb-link" onclick="openBooking()">
+          Alle Termine ansehen
+        </button>
+
+        <div class="hb-foot">
+          <span><span class="dot"></span> Vor-Ort Rheinfelden</span>
+          <span><span class="dot"></span> oder via Video-Call</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY / VIDEO ============ -->
+<section class="story">
+  <div class="container">
+    <div class="story-head">
+      <span class="eyebrow" style="display:inline-block; margin-bottom:14px;">Erkenntnis · Entwicklung · Wirkung</span>
+      <h2>Ein Ort, an dem Entwicklung nicht nur gedacht, sondern <em style="font-style:italic; color:var(--sage-deep); font-weight:300;">erlebt</em> wird.</h2>
+      <p>
+        Bei uns besuchst du kein Seminar im klassischen Sinn. Du trittst in einen Entwicklungsraum ein: eine Verbindung von Selbsterfahrung, Reflexion und professioneller Kompetenz.
+      </p>
+      <p>
+        Psychosynthese ist dabei mehr als eine Methode — sie ist eine Haltung. Sie verbindet psychologische Tiefe mit Sinnorientierung, innere Klarheit mit bewusster Ausrichtung.
+      </p>
+    </div>
+
+    <div class="video-frame">
+      <video
+        src="https://www.aeon.ch/wp-content/uploads/2025/04/neue-Raeumlichkeiten_aeon-2.mp4"
+        poster="https://www.aeon.ch/wp-content/uploads/2024/06/aeon-Zentrum-fuer-Psychosynthese-Startseite.jpg"
+        controls
+        playsinline
+        preload="metadata">
+        Dein Browser unterstützt keine eingebetteten Videos.
+      </video>
+    </div>
+    <div class="video-caption">Unsere neuen Räumlichkeiten an der Baslerstrasse 44 in Rheinfelden.</div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-label">Anerkennungen &amp; Mitgliedschaften</div>
+      <div class="trust-logos">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/06/Logo_der_Schweizerischen_Eidgenossenschaft.png" alt="Schweizerische Eidgenossenschaft · SBFI">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/11/SGfB-e1732610402317.jpg" alt="SGfB">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/11/sca-logo.png.webp" alt="SCA">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/06/9-e1732610130551.jpg" alt="EFPP">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/11/logo2.png" alt="Psychosynthesis Europe">
+        <img src="https://www.aeon.ch/wp-content/uploads/2024/11/Bildungspool_logo.jpg" alt="Bildungspool">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATHWAYS ============ -->
+<section class="pathways" id="bildungswege">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Unsere Bildungswege</span>
+      <h2>Vier Wege zu dir selbst — und in die Begleitung anderer.</h2>
+      <p>Unsere Angebote verbinden persönliche Entwicklung mit professioneller Qualifizierung. Der Einstieg gelingt über die Entdeckungsreise — ein strukturierter Prozess der Selbsterfahrung und inneren Klärung.</p>
+    </div>
+
+    <div class="pathway-grid">
+      <article class="pathway-card">
+        <div class="pw-img">
+          <span class="pw-tag">Persönlichkeitsentwicklung</span>
+          <img src="https://www.aeon.ch/wp-content/uploads/2026/03/aeon_B_Corporate_7.jpg" alt="Entdeckungsreise" loading="lazy">
+        </div>
+        <div class="pw-body">
+          <h3>Entdeckungsreise</h3>
+          <p>Strukturierter Prozess der Selbsterfahrung und inneren Klärung — der Einstieg in die Welt der Psychosynthese.</p>
+          <div class="pw-foot">
+            <span class="pw-duration">Berufsbegleitend</span>
+            <span class="pw-arrow">→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pathway-card">
+        <div class="pw-img">
+          <span class="pw-tag">Ausbildung · Diplom</span>
+          <img src="https://www.aeon.ch/wp-content/uploads/2024/06/woman-wearing-sweater-against-sky_1048944-14740920.jpg" alt="Dipl. Coach in Psychosynthese" loading="lazy">
+        </div>
+        <div class="pw-body">
+          <h3>Dipl. Coach in Psychosynthese</h3>
+          <p>Begleite Menschen in Veränderungs­prozessen mit psychologischer Tiefe und einer klaren methodischen Haltung.</p>
+          <div class="pw-foot">
+            <span class="pw-duration">Berufsbegleitend</span>
+            <span class="pw-arrow">→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pathway-card">
+        <div class="pw-img">
+          <span class="pw-tag">Ausbildung · Diplom</span>
+          <img src="https://www.aeon.ch/wp-content/uploads/2024/05/Berater_TitelBild.jpg" alt="Dipl. Psychosoziale/r Berater/in" loading="lazy">
+        </div>
+        <div class="pw-body">
+          <h3>Dipl. Psychosoziale/r Berater/in</h3>
+          <p>Vertiefte Beratungs­kompetenz für Lebensphasen, Krisen und Sinnfragen — eidgenössisch anerkannt.</p>
+          <div class="pw-foot">
+            <span class="pw-duration">Berufsbegleitend</span>
+            <span class="pw-arrow">→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pathway-card">
+        <div class="pw-img">
+          <span class="pw-tag">Ausbildung · eidg. FA</span>
+          <img src="https://www.aeon.ch/wp-content/uploads/2024/11/shutterstock_2543818655-scaled.jpg" alt="Betriebliche/r Mentor/in" loading="lazy">
+        </div>
+        <div class="pw-body">
+          <h3>Betriebliche/r Mentor/in</h3>
+          <p>Lerne, Menschen in Organisationen wirksam zu begleiten — mit eidgenössischem Fachausweis.</p>
+          <div class="pw-foot">
+            <span class="pw-duration">Modular</span>
+            <span class="pw-arrow">→</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Verständnis ============ -->
+<section class="verstandnis">
+  <div class="container">
+    <blockquote>
+      Persönliche Entwicklung und fachliche Kompetenz gehören für uns zusammen. <em>Entwicklung beginnt im Inneren.</em>
+    </blockquote>
+    <div class="tagline">
+      <span>Praxisnah</span>
+      <span>Berufsbegleitend</span>
+      <span>Herzoffen</span>
+      <span>aeon — ganz Mensch</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING SECTION ============ -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-head" style="text-align:left; margin:0 0 56px;">
+      <span class="eyebrow">Erstgespräch</span>
+      <h2 style="max-width:680px;">Lerne uns kennen — <em style="font-style:italic; color:var(--sage-deep); font-weight:300;">unverbindlich</em>.</h2>
+    </div>
+
+    <div class="booking-grid">
+      <div class="bk-info">
+        <div class="bk-info-top">
+          <p style="color:var(--ink-soft); font-size:1.05rem; line-height:1.65;">
+            Im 30-minütigen Erstgespräch klären wir gemeinsam, ob und welcher Weg bei aeon zu dir passt. Persönlich vor Ort in Rheinfelden oder per Video.
+          </p>
+
+          <ul class="bk-features" style="margin-top: 32px;">
+            <li>
+              <span class="bk-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>30 Minuten Zeit</strong>
+                <span>Genug Raum für deine Fragen, deine Themen und ein Gefühl dafür, ob es passt.</span>
+              </div>
+            </li>
+            <li>
+              <span class="bk-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Kostenlos &amp; unverbindlich</strong>
+                <span>Keine Verpflichtung, keine versteckten Kosten. Du entscheidest danach in Ruhe.</span>
+              </div>
+            </li>
+            <li>
+              <span class="bk-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Vor Ort oder per Video</strong>
+                <span>Baslerstrasse 44 in Rheinfelden — oder gemütlich von zuhause aus.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bk-host">
+          <div class="bk-host-avatar">PS</div>
+          <div>
+            <div class="bk-host-name">Petra Schweizer</div>
+            <div class="bk-host-role">Leitung aeon · Dipl. Psychosynthese-Coach</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bk-card" id="bookingCard">
+        <div class="bk-steps">
+          <div class="bk-step active" data-step="1"><span class="bk-step-num">1</span> Datum</div>
+          <div class="bk-step" data-step="2"><span class="bk-step-num">2</span> Uhrzeit</div>
+          <div class="bk-step" data-step="3"><span class="bk-step-num">3</span> Daten</div>
+          <div class="bk-step" data-step="4"><span class="bk-step-num">4</span> Fertig</div>
+        </div>
+
+        <div class="bk-panel active" data-panel="1">
+          <div class="bk-panel-head">
+            <div class="bk-panel-title">Wähle ein Datum</div>
+          </div>
+
+          <div class="cal-head">
+            <div class="cal-month" id="calMonth">Mai 2026</div>
+            <div class="cal-nav">
+              <button class="cal-arrow" id="calPrev" aria-label="Vorheriger Monat">‹</button>
+              <button class="cal-arrow" id="calNext" aria-label="Nächster Monat">›</button>
+            </div>
+          </div>
+
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div class="bk-actions">
+            <button class="btn btn-primary" id="toStep2" disabled>
+              Weiter
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bk-panel" data-panel="2">
+          <div class="bk-panel-head">
+            <div class="bk-panel-title">Wähle eine Uhrzeit</div>
+            <button class="bk-back" onclick="goToStep(1)">← Zurück</button>
+          </div>
+
+          <div class="bk-summary">
+            <div class="bk-summary-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="bk-summary-text">
+              <strong id="summaryDate">—</strong>
+              30-min Erstgespräch · Zeitzone Zürich
+            </div>
+          </div>
+
+          <span class="tz-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Anzeige in deiner Zeitzone (Europe/Zürich)
+          </span>
+
+          <div class="time-grid" id="timeGrid">
+            <button class="time-slot" data-time="09:00">09:00</button>
+            <button class="time-slot" data-time="10:30">10:30</button>
+            <button class="time-slot" data-time="11:30">11:30</button>
+            <button class="time-slot" data-time="14:00">14:00</button>
+            <button class="time-slot" data-time="15:30">15:30</button>
+            <button class="time-slot" data-time="17:00">17:00</button>
+          </div>
+
+          <div class="bk-actions">
+            <button class="btn btn-primary" id="toStep3" disabled>
+              Weiter
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bk-panel" data-panel="3">
+          <div class="bk-panel-head">
+            <div class="bk-panel-title">Deine Angaben</div>
+            <button class="bk-back" onclick="goToStep(2)">← Zurück</button>
+          </div>
+
+          <div class="bk-summary">
+            <div class="bk-summary-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="bk-summary-text">
+              <strong id="summaryDateTime">—</strong>
+              30 Min · Petra Schweizer
+            </div>
+          </div>
+
+          <form id="bookingForm" onsubmit="event.preventDefault(); goToStep(4);">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Vorname *</label>
+                <input type="text" id="fname" class="form-control" required placeholder="Maria">
+              </div>
+              <div class="form-group">
+                <label for="lname">Nachname *</label>
+                <input type="text" id="lname" class="form-control" required placeholder="Müller">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-Mail *</label>
+              <input type="email" id="email" class="form-control" required placeholder="maria@beispiel.ch">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="tel" id="phone" class="form-control" placeholder="+41 79 ...">
+              </div>
+              <div class="form-group">
+                <label for="format">Format *</label>
+                <select id="format" class="form-control" required>
+                  <option value="">— wählen —</option>
+                  <option value="vor-ort">Vor Ort in Rheinfelden</option>
+                  <option value="video">Video-Call (Zoom)</option>
+                  <option value="telefon">Telefon</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Was beschäftigt dich aktuell? (optional)</label>
+              <textarea id="message" class="form-control" placeholder="Kurz in zwei, drei Sätzen — damit wir uns ein bisschen vorbereiten können."></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" required>
+              <span>Ich habe die <a href="#" onclick="return false;" style="color:var(--sage-deep); text-decoration:underline;">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu diesem Zweck zu.</span>
+            </label>
+
+            <div class="bk-actions">
+              <button type="submit" class="btn btn-primary">
+                Termin verbindlich buchen
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bk-panel" data-panel="4">
+          <div class="bk-confirm">
+            <div class="bk-confirm-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Dein Termin ist gebucht.</h3>
+            <p>Wir freuen uns auf dich. Eine Bestätigung mit allen Details haben wir dir per E-Mail geschickt.</p>
+
+            <div class="bk-confirm-card">
+              <div class="bk-confirm-row"><span class="lbl">Termin</span><span class="val" id="confirmDateTime">—</span></div>
+              <div class="bk-confirm-row"><span class="lbl">Dauer</span><span class="val">30 Minuten</span></div>
+              <div class="bk-confirm-row"><span class="lbl">Format</span><span class="val" id="confirmFormat">—</span></div>
+              <div class="bk-confirm-row"><span class="lbl">Mit</span><span class="val">Petra Schweizer</span></div>
+              <div class="bk-confirm-row"><span class="lbl">Ort</span><span class="val">aeon · Baslerstrasse 44, 4310 Rheinfelden</span></div>
+            </div>
+
+            <div class="bk-confirm-actions">
+              <button class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Zum Kalender hinzufügen
+              </button>
+              <button class="btn btn-ghost btn-sm" onclick="resetBooking()">Neuen Termin buchen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Kundenstimmen</span>
+      <h2>Was Absolventinnen über aeon sagen.</h2>
+    </div>
+
+    <div class="testi-grid">
+      <article class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <blockquote>
+          Als ich am Infoabend war, wusste ich: Das ist meine Chance, mein Leben zu verändern. Manchmal denke ich — hätte ich diese Ausbildung doch schon vor 20 Jahren gemacht. Ich kann sie wirklich von Herzen empfehlen.
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">MW</div>
+          <div>
+            <div class="testi-name">Monika Weiss</div>
+            <div class="testi-role">Dipl. Coach · 2024–2025</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <blockquote>
+          Die Psychosynthese-Ausbildung hat mein Leben tief geprägt. Sie ist mehr als ein Konzept — sie ist eine innere Haltung dem Leben und den Menschen gegenüber. Klar, verständlich und nachhaltig.
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">DS</div>
+          <div>
+            <div class="testi-name">Danielle Sonderegger-von Salis</div>
+            <div class="testi-role">Psychosynthese-Beraterin · 2023–2025</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testi-card">
+        <div class="testi-quote-mark">"</div>
+        <blockquote>
+          Ich lerne viel über mich und komme mir jedes Mal wieder ein bisschen näher und mehr in meine Kraft. Die Kurse werden mit viel Empathie, Herzlichkeit, Kompetenz und Humor geleitet.
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">AL</div>
+          <div>
+            <div class="testi-name">Anja Luginbühl</div>
+            <div class="testi-role">Dipl. Psychosynthese-Coach · 2024–2025</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section class="cta-strip">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>Entdecke dein inneres <em>Potenzial</em>.</h2>
+        <p>Einmal im Monat begleiten wir dich auf deine Reise zur inneren Harmonie. Als Geschenk: unsere Meditation «Selbstliebe» — kostenlos.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('In dieser Vorschau nicht aktiv.');">
+        <input type="email" placeholder="Deine E-Mail-Adresse" required>
+        <button type="submit">Anmelden</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="aeon Startseite">
+          <img src="https://www.aeon.ch/wp-content/uploads/2024/05/RZ_Logo_aeon_mit_Claim_RGB.png" alt="aeon">
+        </a>
+        <p>Zentrum für Psychosynthese in der Schweiz. Seit 1991 gestalten wir Räume für Persönlichkeitsentwicklung und professionelle Weiterbildung.</p>
+        <div style="margin-top:24px; color:rgba(255,255,255,0.65); font-size:0.92rem; line-height:1.7;">
+          aeon Ausbildungszentrum für Psychosynthese GmbH<br>
+          Baslerstrasse 44<br>
+          4310 Rheinfelden<br>
+          <a href="tel:+41612623200" style="color:var(--cream);">+41 61 262 32 00</a><br>
+          <a href="mailto:info@aeon.ch" style="color:var(--cream);">info@aeon.ch</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Angebote</h4>
+        <ul>
+          <li><a href="#" onclick="return false;">Ausbildungen</a></li>
+          <li><a href="#" onclick="return false;">Workshops</a></li>
+          <li><a href="#" onclick="return false;">Entdeckungsreise</a></li>
+          <li><a href="#" onclick="return false;">Retreats</a></li>
+          <li><a href="#" onclick="return false;">Yoga</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Über aeon</h4>
+        <ul>
+          <li><a href="#" onclick="return false;">Team</a></li>
+          <li><a href="#" onclick="return false;">Anerkennungen</a></li>
+          <li><a href="#" onclick="return false;">Ethikcode</a></li>
+          <li><a href="#" onclick="return false;">Blog</a></li>
+          <li><a href="#" onclick="return false;">Newsletter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="#" onclick="openBooking(); return false;">Erstgespräch buchen</a></li>
+          <li><a href="#" onclick="return false;">Kontaktformular</a></li>
+          <li><a href="#" onclick="return false;">Impressum</a></li>
+          <li><a href="#" onclick="return false;">Datenschutz</a></li>
+          <li><a href="#" onclick="return false;">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>aeon® 1991 — 2026 · Alle Rechte vorbehalten</span>
+      <span>Mockup · Redesign-Vorschlag</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const state = {
+  step: 1,
+  date: null,
+  time: null,
+  currentMonth: new Date(2026, 4, 1),
+  minMonth: new Date(2026, 4, 1),
+  maxMonth: new Date(2026, 7, 1),
+};
+
+const DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+function isAvailable(d) {
+  const dow = d.getDay();
+  if (dow === 0 || dow === 6) return false;
+  const today = new Date(2026, 4, 22);
+  if (d < today) return false;
+  if (d.getTime() === today.getTime()) return false;
+  const seed = (d.getDate() * 31 + d.getMonth()) % 4;
+  return seed !== 0;
+}
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 20) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+function openBooking() {
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('.hb-slot').forEach(slot => {
+  slot.addEventListener('click', () => {
+    const dateStr = slot.dataset.date;
+    const timeStr = slot.dataset.time;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    state.date = new Date(y, m - 1, d);
+    state.time = timeStr;
+    state.currentMonth = new Date(y, m - 1, 1);
+    renderCalendar();
+    updateSelectedDayUI();
+    document.querySelectorAll('.time-slot').forEach(s => {
+      s.classList.toggle('selected', s.dataset.time === timeStr);
+    });
+    document.getElementById('toStep2').disabled = false;
+    document.getElementById('toStep3').disabled = false;
+    goToStep(3);
+    openBooking();
+  });
+});
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+
+  DOW.forEach(dow => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow';
+    el.textContent = dow;
+    grid.appendChild(el);
+  });
+
+  document.getElementById('calMonth').textContent = `${MONTHS[state.currentMonth.getMonth()]} ${state.currentMonth.getFullYear()}`;
+  document.getElementById('calPrev').disabled = state.currentMonth <= state.minMonth;
+  document.getElementById('calNext').disabled = state.currentMonth >= state.maxMonth;
+
+  const firstOfMonth = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth(), 1);
+  let firstDow = firstOfMonth.getDay() - 1;
+  if (firstDow < 0) firstDow = 6;
+
+  const daysInMonth = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth() + 1, 0).getDate();
+  const prevMonthDays = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth(), 0).getDate();
+
+  for (let i = firstDow - 1; i >= 0; i--) {
+    const el = document.createElement('div');
+    el.className = 'cal-day outside';
+    el.textContent = prevMonthDays - i;
+    grid.appendChild(el);
+  }
+
+  const today = new Date(2026, 4, 22);
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth(), day);
+    const el = document.createElement('button');
+    el.className = 'cal-day';
+    el.textContent = day;
+    el.type = 'button';
+
+    if (date.toDateString() === today.toDateString()) el.classList.add('today');
+
+    if (isAvailable(date)) {
+      el.classList.add('available');
+      el.addEventListener('click', () => {
+        state.date = date;
+        updateSelectedDayUI();
+        document.getElementById('toStep2').disabled = false;
+      });
+    } else {
+      el.classList.add('disabled');
+      el.disabled = true;
+    }
+
+    if (state.date && date.toDateString() === state.date.toDateString()) {
+      el.classList.add('selected');
+    }
+
+    grid.appendChild(el);
+  }
+
+  const totalCells = firstDow + daysInMonth;
+  const trailing = (7 - (totalCells % 7)) % 7;
+  for (let i = 1; i <= trailing; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day outside';
+    el.textContent = i;
+    grid.appendChild(el);
+  }
+}
+
+function updateSelectedDayUI() {
+  document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('selected'));
+  if (!state.date) return;
+  document.querySelectorAll('.cal-day.available').forEach(el => {
+    if (parseInt(el.textContent, 10) === state.date.getDate()) {
+      el.classList.add('selected');
+    }
+  });
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  if (state.currentMonth <= state.minMonth) return;
+  state.currentMonth = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth() - 1, 1);
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  if (state.currentMonth >= state.maxMonth) return;
+  state.currentMonth = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+function goToStep(n) {
+  state.step = n;
+
+  document.querySelectorAll('.bk-step').forEach(step => {
+    const num = parseInt(step.dataset.step, 10);
+    step.classList.toggle('active', num === n);
+    step.classList.toggle('done', num < n);
+  });
+
+  document.querySelectorAll('.bk-panel').forEach(panel => {
+    panel.classList.toggle('active', parseInt(panel.dataset.panel, 10) === n);
+  });
+
+  if (n >= 2 && state.date) {
+    const dStr = `${state.date.getDate()}. ${MONTHS[state.date.getMonth()]} ${state.date.getFullYear()}`;
+    document.getElementById('summaryDate').textContent = dStr;
+  }
+  if (n >= 3 && state.date && state.time) {
+    const dStr = `${state.date.getDate()}. ${MONTHS[state.date.getMonth()]} ${state.date.getFullYear()} · ${state.time}`;
+    document.getElementById('summaryDateTime').textContent = dStr;
+  }
+  if (n === 4) {
+    const dStr = `${state.date.getDate()}. ${MONTHS[state.date.getMonth()]} ${state.date.getFullYear()}, ${state.time} Uhr`;
+    document.getElementById('confirmDateTime').textContent = dStr;
+    const fmt = document.getElementById('format').value;
+    const fmtLabel = {
+      'vor-ort': 'Vor Ort in Rheinfelden',
+      'video': 'Video-Call (Zoom)',
+      'telefon': 'Telefon'
+    }[fmt] || '—';
+    document.getElementById('confirmFormat').textContent = fmtLabel;
+  }
+
+  document.getElementById('bookingCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+document.getElementById('toStep2').addEventListener('click', () => {
+  if (state.date) goToStep(2);
+});
+
+document.getElementById('toStep3').addEventListener('click', () => {
+  if (state.date && state.time) goToStep(3);
+});
+
+document.querySelectorAll('.time-slot').forEach(slot => {
+  slot.addEventListener('click', () => {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    slot.classList.add('selected');
+    state.time = slot.dataset.time;
+    document.getElementById('toStep3').disabled = false;
+  });
+});
+
+function resetBooking() {
+  state.step = 1;
+  state.date = null;
+  state.time = null;
+  state.currentMonth = new Date(2026, 4, 1);
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  document.getElementById('bookingForm').reset();
+  document.getElementById('toStep2').disabled = true;
+  document.getElementById('toStep3').disabled = true;
+  renderCalendar();
+  goToStep(1);
+}
+
+renderCalendar();
+</script>
+</body>
+</html>
